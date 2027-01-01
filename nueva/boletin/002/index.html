@@ -106,7 +106,7 @@
         document.addEventListener('click', (e) => {
           const v = e.target.closest('.ver'); if (!v) return;
           document.querySelectorAll('video').forEach((x) => x.pause());
-          const n = document.createElement('video'); n.src = v.dataset.video; n.controls = true; n.playsInline = true; n.poster = v.querySelector('img').src; n.setAttribute('aria-label', v.dataset.nombre);
+          const n = document.createElement('video'); n.src = v.dataset.video; n.controls = true; n.setAttribute('controlslist', 'nodownload'); n.oncontextmenu = () => false; n.playsInline = true; n.poster = v.querySelector('img').src; n.setAttribute('aria-label', v.dataset.nombre);
           v.replaceWith(n); n.focus(); n.play().catch(() => {});
         });
         document.addEventListener('click', (e) => {

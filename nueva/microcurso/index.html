@@ -18,7 +18,7 @@
         document.addEventListener('click', (e) => {
           const v = e.target.closest('.ver'); if (!v) return;
           document.querySelectorAll('video').forEach((x) => x.pause());
-          const n = document.createElement('video'); n.src = v.dataset.video; n.controls = true; n.playsInline = true; n.poster = v.querySelector('img').src; n.setAttribute('aria-label', v.dataset.nombre);
+          const n = document.createElement('video'); n.src = v.dataset.video; n.controls = true; n.setAttribute('controlslist', 'nodownload'); n.oncontextmenu = () => false; n.playsInline = true; n.poster = v.querySelector('img').src; n.setAttribute('aria-label', v.dataset.nombre);
           v.replaceWith(n); n.focus(); n.play().catch(() => {});
         });
         document.addEventListener('click', (e) => {
@@ -36,7 +36,7 @@
       const l = b.dataset.leccion, oir = 'audio' in b.dataset;
       const m = document.createElement('video');
       m.src = oir ? `${raiz}audio/leccion-${l}.mp3` : `${raiz}video/leccion-${l}.mp4`;
-      m.poster = `${raiz}img/portada-leccion-${l}.jpg`; m.controls = true; m.playsInline = true; m.setAttribute('aria-label', b.dataset.nombre);
+      m.poster = `${raiz}img/portada-leccion-${l}.jpg`; m.controls = true; m.setAttribute('controlslist', 'nodownload'); m.oncontextmenu = () => false; m.playsInline = true; m.setAttribute('aria-label', b.dataset.nombre);
       document.querySelectorAll('video').forEach((x) => x.pause());
       caja.replaceChildren(m);
       document.querySelectorAll('#recorrido [data-leccion]').forEach((x) => x.setAttribute('aria-pressed', x === b));
